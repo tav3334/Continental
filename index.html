@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Continental Mehdia - Restaurant Fruits de Mer | Corniche Mehdia, Kénitra</title>
+    <meta name="description" content="Restaurant fruits de mer élégant sur la Corniche de Mehdia. Service impeccable, terrasse vue mer, paella, poissons frais. Note 4.7/5 - 5000+ avis.">
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%231a5f7a' width='100' height='100'/><g fill='%23c9a961'><ellipse cx='50' cy='40' rx='15' ry='20'/><path d='M35 60 Q50 70 65 60 Q60 65 50 68 Q40 65 35 60' opacity='0.8'/><circle cx='45' cy='35' r='2'/><circle cx='55' cy='35' r='2'/></g><path d='M30 55 Q20 50 15 60 M70 55 Q80 50 85 60' stroke='%23c9a961' stroke-width='2' fill='none'/></svg>" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --ocean-blue: #1a5f7a;
+            --light-blue: #57a0b8;
+            --sand: #f4e8d8;
+            --warm-white: #fefefe;
+            --navy: #0d3b4f;
+            --gold: #c9a961;
+            --text-dark: #2c3e50;
+            --text-light: #6b7c8d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--warm-white);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--ocean-blue);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--ocean-blue);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--ocean-blue);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .mobile-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--ocean-blue);
+            transition: 0.3s;
+        }
+
+        /* Page Sections */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(135deg, rgba(26, 95, 122, 0.8), rgba(87, 160, 184, 0.6)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%231a5f7a" width="1200" height="800"/><path fill="%2357a0b8" opacity="0.3" d="M0 400 Q300 350 600 400 T1200 400 V800 H0 Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background: linear-gradient(to top, var(--warm-white), transparent);
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 2rem;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+
+        .hero-tagline {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            font-size: 1.2rem;
+        }
+
+        .stars {
+            color: var(--gold);
+            font-size: 1.5rem;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #b39451;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(201, 169, 97, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--ocean-blue);
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Specials Section */
+        .specials-section {
+            background: linear-gradient(135deg, var(--ocean-blue), var(--light-blue));
+            color: white;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .specials-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        .specials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .special-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            transition: all 0.3s;
+            color: var(--text-dark);
+        }
+
+        .special-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+        }
+
+        .special-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .special-card h3 {
+            font-size: 1.5rem;
+            margin: 1rem 0;
+            color: var(--ocean-blue);
+        }
+
+        .special-card p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .special-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin: 1rem 0;
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            background: var(--sand);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .newsletter-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-content h2 {
+            font-size: 2rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .newsletter-form input {
+            padding: 1rem;
+            border: 2px solid var(--ocean-blue);
+            border-radius: 10px;
+            font-size: 1rem;
+            flex: 1;
+            min-width: 200px;
+            max-width: 300px;
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201, 169, 97, 0.1);
+        }
+
+        .newsletter-form button {
+            padding: 1rem 2rem;
+            background: var(--ocean-blue);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            background: var(--navy);
+            transform: translateY(-2px);
+        }
+
+        /* Reservation Form */
+        .reservation-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--ocean-blue);
+            box-shadow: 0 0 0 3px rgba(26, 95, 122, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Events Section */
+        .events-section {
+            background: linear-gradient(135deg, rgba(26, 95, 122, 0.05), rgba(87, 160, 184, 0.05));
+            padding: 4rem 2rem;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border-left: 5px solid var(--ocean-blue);
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .event-date {
+            background: var(--gold);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .event-content {
+            padding: 2rem;
+        }
+
+        .event-content h3 {
+            color: var(--ocean-blue);
+            margin-bottom: 1rem;
+        }
+
+        .event-content p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature {
+            padding: 1.5rem;
+            background: var(--sand);
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature h3 {
+            color: var(--ocean-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .about-image {
+            position: relative;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(26, 95, 122, 0.3), rgba(87, 160, 184, 0.3));
+            z-index: 1;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--ocean-blue), var(--light-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: white;
+        }
+
+        /* Menu Section */
+        .menu-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .menu-category {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border-top: 5px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, rgba(201, 169, 97, 0.05), transparent);
+            border-radius: 50%;
+        }
+
+        .menu-category:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .menu-category h3 {
+            color: var(--ocean-blue);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--gold);
+            position: relative;
+            z-index: 1;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, rgba(244, 232, 216, 0.3), transparent);
+            border-radius: 12px;
+            border-left: 4px solid var(--light-blue);
+            transition: all 0.3s;
+        }
+
+        .menu-item:hover {
+            background: linear-gradient(135deg, rgba(244, 232, 216, 0.6), transparent);
+            transform: translateX(5px);
+            border-left-color: var(--gold);
+        }
+
+        .menu-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .menu-item-name {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .menu-item-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 0.3rem;
+            font-style: italic;
+        }
+
+        .menu-item-price {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 1.3rem;
+            white-space: nowrap;
+            margin-left: 1rem;
+        }
+
+        .popular-badge {
+            background: linear-gradient(135deg, var(--gold), #b39451);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+            display: inline-block;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Menu Filter */
+        .menu-filter {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--ocean-blue);
+            background: white;
+            color: var(--ocean-blue);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--ocean-blue);
+            color: white;
+        }
+
+        /* Special Menu Section */
+        .chefs-special {
+            background: linear-gradient(135deg, var(--ocean-blue), var(--light-blue));
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chefs-special::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        .chefs-special h3 {
+            position: relative;
+            z-index: 1;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .special-items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .special-menu-item {
+            background: rgba(255,255,255,0.95);
+            padding: 1.5rem;
+            border-radius: 15px;
+            color: var(--text-dark);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .special-menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .special-menu-item .icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .special-menu-item h4 {
+            color: var(--ocean-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .special-menu-item .price {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--ocean-blue), var(--light-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            color: white;
+            z-index: 2;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        /* Reviews Section */
+        .reviews-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .reviews-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--ocean-blue);
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .review-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.12);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .review-author {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .review-stars {
+            color: var(--gold);
+        }
+
+        .review-text {
+            color: var(--text-dark);
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .review-keywords {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .keyword {
+            background: var(--sand);
+            color: var(--ocean-blue);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            padding: 1.5rem;
+            background: var(--sand);
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+
+        .info-item:hover {
+            transform: translateX(10px);
+        }
+
+        .info-icon {
+            font-size: 2rem;
+            color: var(--ocean-blue);
+            min-width: 40px;
+        }
+
+        .info-details h3 {
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-details p {
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .info-details a {
+            color: var(--ocean-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .info-details a:hover {
+            text-decoration: underline;
+        }
+
+        .map-container {
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--ocean-blue), var(--light-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .map-placeholder-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy);
+            color: white;
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            line-height: 2;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                flex-direction: column;
+                background: white;
+                width: 100%;
+                padding: 2rem;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                transition: left 0.3s;
+                gap: 1.5rem;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-tagline {
+                font-size: 1.2rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero-ctas {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-form input {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showPage('home')">Le Continental <span>Mehdia</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" onclick="showPage('home')">Accueil</a></li>
+                <li><a href="#" onclick="showPage('about')">À Propos</a></li>
+                <li><a href="#" onclick="showPage('menu')">Menu</a></li>
+                <li><a href="#" onclick="showPage('gallery')">Galerie</a></li>
+                <li><a href="#" onclick="showPage('events')">🎉 Événements</a></li>
+                <li><a href="#" onclick="showPage('reviews')">Avis</a></li>
+                <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+            </ul>
+            <div class="mobile-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Le Continental Mehdia</h1>
+                <p class="hero-tagline">Fruits de Mer & Cuisine Méditerranéenne</p>
+                <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">Sur la Corniche de Mehdia, Kénitra</p>
+                <div class="rating">
+                    <span class="stars">★★★★★</span>
+                    <span>4.7/5</span>
+                    <span style="opacity: 0.9;">• 5,054 avis</span>
+                </div>
+                <p style="font-size: 1.1rem; opacity: 0.95;">Fraîcheur, Excellence & Vue Mer</p>
+                <div class="hero-ctas">
+                    <a href="#" class="btn btn-primary" onclick="showPage('menu')">Voir le Menu</a>
+                    <a href="tel:+212666510708" class="btn btn-secondary">📞 Réserver</a>
+                    <a href="#" class="btn btn-secondary" onclick="showPage('contact')">Commander</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Specials Section -->
+        <section class="specials-section">
+            <div style="max-width: 1400px; margin: 0 auto;">
+                <h2 style="font-size: 2.5rem; text-align: center; margin-bottom: 1rem;">✨ Spéciales du Jour ✨</h2>
+                <p style="text-align: center; font-size: 1.1rem; opacity: 0.95; margin-bottom: 2rem;">Découvrez nos meilleurs plats à prix réduit</p>
+                <div class="specials-grid">
+                    <div class="special-card">
+                        <div class="special-badge">⚡ -20%</div>
+                        <h3>Plateau Premium</h3>
+                        <p>Assortiment déluxe de fruits de mer</p>
+                        <div class="special-price">144 MAD</div>
+                        <p style="opacity: 0.7; text-decoration: line-through;">180 MAD</p>
+                        <a href="tel:+212666510708" class="btn btn-primary" style="display: inline-block; margin-top: 1rem;">Commander</a>
+                    </div>
+                    <div class="special-card">
+                        <div class="special-badge">⚡ -15%</div>
+                        <h3>Paella Royale</h3>
+                        <p>Homard et langoustines fraîches</p>
+                        <div class="special-price">187 MAD</div>
+                        <p style="opacity: 0.7; text-decoration: line-through;">220 MAD</p>
+                        <a href="tel:+212666510708" class="btn btn-primary" style="display: inline-block; margin-top: 1rem;">Commander</a>
+                    </div>
+                    <div class="special-card">
+                        <div class="special-badge">⚡ -25%</div>
+                        <h3>Menu Découverte</h3>
+                        <p>3 plats au choix + boisson</p>
+                        <div class="special-price">199 MAD</div>
+                        <p style="opacity: 0.7; text-decoration: line-through;">265 MAD</p>
+                        <a href="tel:+212666510708" class="btn btn-primary" style="display: inline-block; margin-top: 1rem;">Commander</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <div class="container">
+            <h2 class="section-title">À Propos</h2>
+            <p class="section-subtitle">L'Excellence des Fruits de Mer sur la Corniche de Mehdia</p>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <p><strong>Le Continental Mehdia</strong> est bien plus qu'un restaurant — c'est une destination culinaire où la fraîcheur des produits de la mer rencontre l'élégance méditerranéenne.</p>
+                    
+                    <p>Situé sur la magnifique Corniche de Mehdia à Kénitra, notre restaurant vous accueille dans un cadre raffiné avec une vue imprenable sur l'océan Atlantique. Notre terrasse spacieuse vous permet de savourer vos repas en admirant le coucher du soleil sur la mer.</p>
+                    
+                    <p>Nous proposons une sélection exceptionnelle de fruits de mer frais, de paellas authentiques, et de plats méditerranéens préparés par nos chefs passionnés. Chaque plat est une célébration des saveurs marines et des traditions culinaires.</p>
+
+                    <div class="about-features">
+                        <div class="feature">
+                            <div class="feature-icon">🦞</div>
+                            <h3>Fruits de Mer Frais</h3>
+                            <p>Sélection quotidienne des meilleurs produits</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">🌊</div>
+                            <h3>Vue Mer</h3>
+                            <p>Terrasse panoramique sur l'océan</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">👨‍🍳</div>
+                            <h3>Chefs Experts</h3>
+                            <p>Cuisine méditerranéenne raffinée</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">⭐</div>
+                            <h3>Service 5 Étoiles</h3>
+                            <p>Accueil chaleureux et professionnel</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-image">
+                    <div class="image-placeholder">🍽️</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Page -->
+    <div id="menu" class="page">
+        <div class="container">
+            <h2 class="section-title">🍽️ Notre Menu Gastronomique</h2>
+            <p class="section-subtitle">Une Sélection Raffinée de Fruits de Mer et Spécialités Méditerranéennes</p>
+            
+            <!-- Chef's Recommendations -->
+            <div class="chefs-special">
+                <h3>👨‍🍳 Recommandations du Chef</h3>
+                <div class="special-items-grid">
+                    <div class="special-menu-item">
+                        <div class="icon">🦞</div>
+                        <h4>Plateau Premium</h4>
+                        <p style="margin: 0.5rem 0; opacity: 0.9;">Assortiment déluxe</p>
+                        <div class="price">180 MAD</div>
+                    </div>
+                    <div class="special-menu-item">
+                        <div class="icon">🥘</div>
+                        <h4>Paella Royale</h4>
+                        <p style="margin: 0.5rem 0; opacity: 0.9;">Homard & Langoustines</p>
+                        <div class="price">220 MAD</div>
+                    </div>
+                    <div class="special-menu-item">
+                        <div class="icon">🐟</div>
+                        <h4>Daurade Grillée</h4>
+                        <p style="margin: 0.5rem 0; opacity: 0.9;">Sauce Chermoula</p>
+                        <div class="price">130 MAD</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-categories">
+                <!-- Seafood Specialties -->
+                <div class="menu-category">
+                    <h3>🦞 Fruits de Mer</h3>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-item-name">Tortilla Fruits de Mer <span class="popular-badge">⭐ FAVORI</span></div>
+                            <div class="menu-item-desc">Omelette généreuse aux fruits de mer frais, herbes fraîches</div>
+                        </div>
+                        <div class="menu-item-price">75 MAD</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-item-name">Plateau de Fruits de Mer</div>
+                            <div class="menu-item-desc">Crevettes, calamars, moules, huître fraîches du jour</div>
+                        </div>
+                        <div class="menu-item-price">180 MAD</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-item-name">Calamars Grillés</div>
+                            <div class="menu-item-desc">Tendres, marinés aux épices méditerranéennes</div>
+                        </div>
+                        <div class="menu-item-price">85 MAD</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-item-name">Crevettes à l'Ail</div>
+                            <div class="menu-item-desc">Sautées à l'ail frais, persil, citron</div>
+                        </div>
+                        <div class="menu-item-price">95 MAD</div>
+                    </div>
+                </div>
+
+                <!-- Paella -->
+                <div class="menu-category">
+                    <h3>🥘 Paellas Authentiques</h3>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-item-name">Paella Fruits de Mer <span class="popular-badge">⭐ FAVORI</span></div>
+                            <div class="menu-item-desc">Authentique recette espagnole, fruits de mer frais, safran</div>
+                        </div>
+                        <div class="menu-item-price">120 MAD</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-item-name">Paella Mixte</div>
+                            <div class="menu-item-desc">Fruits de mer et poulet fermier mariné</div>
+                        </div>
+                        <div class="menu-item-price">110 MAD</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-item-name">Paella Royale</div>
+                            <div class="menu-item-desc">Version premium avec homard et langoustines</div>
+                        </div>
+                        <div class="menu-item-price">220 MAD</div>
+                    </div>
+                </div>
+
+                <!-- Fish Specialties -->
+                <div class="menu-category">
+                    <h3>🐟 Poissons Grillés du Jour</h3>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-item-name">Daurade Royale Grillée</div>
+                            <div class="menu-item-desc">Poisson frais du jour, sauce chermoula marocaine</div>
+                        </div>
+                        <div class="menu-item-price">130 MAD</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-item-name">Bar de Ligne</div>
+                            <div class="menu-item-desc">Grillé au feu de bois, légumes de saison</div>
+                        </div>
+                        <div class="menu-item-price">150 MAD</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-item-name">Sole Meunière</div>
+                            <div class="menu-item-desc">Délicate, beurre citronné, échalotes</div>
+                        </div>
+                        <div class="menu-item-price">140 MAD</div>
+                    </div>
+                </div>
+
+                <!-- Breakfast & Brunch -->
+                <div class="menu-category">
+                    <h3>☕ Petit-Déjeuner & Brunch</h3>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-item-name">Petit-Déjeuner Continental</div>
+                            <div class="menu-item-desc">Croissants chauds, pain, confiture, café/jus frais</div>
+                        </div>
+                        <div class="menu-item-price">45 MAD</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-item-name">Omelette Marocaine</div>
+                            <div class="menu-item-desc">Œufs, tomates, poivrons, épices traditionnelles</div>
+                        </div>
+                        <div class="menu-item-price">35 MAD</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-item-name">Pancakes Maison</div>
+                            <div class="menu-item-desc">Servis avec sirop d'érable et fruits frais</div>
+                        </div>
+                        <div class="menu-item-price">40 MAD</div>
+                    </div>
+                </div>
+
+                <!-- Desserts -->
+                <div class="menu-category">
+                    <h3>🍰 Desserts Délicieux</h3>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-item-name">Tiramisu Café <span class="popular-badge">⭐ FAVORI</span></div>
+                            <div class="menu-item-desc">Tiramisu italien classique fait maison, café espresso</div>
+                        </div>
+                        <div class="menu-item-price">35 MAD</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-item-name">Fondant au Chocolat</div>
+                            <div class="menu-item-desc">Cœur coulant, servi chaud avec glace vanille</div>
+                        </div>
+                        <div class="menu-item-price">40 MAD</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-item-name">Salade de Fruits Frais</div>
+                            <div class="menu-item-desc">Fruits de saison, coulis de fruits rouges, menthe</div>
+                        </div>
+                        <div class="menu-item-price">30 MAD</div>
+                    </div>
+                </div>
+
+                <!-- Drinks & Cocktails -->
+                <div class="menu-category">
+                    <h3>🍹 Boissons & Cocktails</h3>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-item-name">Mojito Frais <span class="popular-badge">⭐ FAVORI</span></div>
+                            <div class="menu-item-desc">Menthe fraîche, citron vert, rhum blanc, eau gazeuse</div>
+                        </div>
+                        <div class="menu-item-price">35 MAD</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-item-name">Jus d'Orange Frais</div>
+                            <div class="menu-item-desc">100% naturel, pressé à la demande</div>
+                        </div>
+                        <div class="menu-item-price">20 MAD</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-item-name">Thé à la Menthe</div>
+                            <div class="menu-item-desc">Thé marocain traditionnel, menthe fraîche</div>
+                        </div>
+                        <div class="menu-item-price">15 MAD</div>
+                    </div>
+                    <div class="menu-item">
+                        <div>
+                            <div class="menu-item-name">Smoothie Tropical</div>
+                            <div class="menu-item-desc">Mangue, ananas, banane, lait de coco frais</div>
+                        </div>
+                        <div class="menu-item-price">30 MAD</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action Section -->
+            <div style="text-align: center; margin-top: 4rem; padding: 2rem; background: linear-gradient(135deg, rgba(26, 95, 122, 0.05), rgba(87, 160, 184, 0.05)); border-radius: 20px;">
+                <h3 style="color: var(--ocean-blue); margin-bottom: 1rem; font-size: 1.5rem;">Vous avez choisi votre plat? 😋</h3>
+                <p style="color: var(--text-light); margin-bottom: 1.5rem;">Commandez dès maintenant et savourez nos délices!</p>
+                <a href="tel:+212666510708" class="btn btn-primary" style="margin-right: 1rem;">📞 Commander par Téléphone</a>
+                <a href="https://wa.me/212666510708?text=Bonjour,%20je%20voudrais%20commander..." target="_blank" class="btn btn-secondary">💬 Commander via WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Page -->
+    <div id="gallery" class="page">
+        <div class="container">
+            <h2 class="section-title">Galerie</h2>
+            <p class="section-subtitle">Découvrez Notre Ambiance, Nos Plats & Notre Vue Mer</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">🦞</div>
+                    <div class="gallery-caption">
+                        <strong>Plateau de Fruits de Mer</strong>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">🥘</div>
+                    <div class="gallery-caption">
+                        <strong>Paella Authentique</strong>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">🌊</div>
+                    <div class="gallery-caption">
+                        <strong>Vue Mer depuis la Terrasse</strong>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">🍰</div>
+                    <div class="gallery-caption">
+                        <strong>Tiramisu Fait Maison</strong>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">🍹</div>
+                    <div class="gallery-caption">
+                        <strong>Cocktails & Mojitos</strong>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">🌅</div>
+                    <div class="gallery-caption">
+                        <strong>Coucher de Soleil sur la Corniche</strong>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">🍽️</div>
+                    <div class="gallery-caption">
+                        <strong>Ambiance Élégante</strong>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">🐟</div>
+                    <div class="gallery-caption">
+                        <strong>Poissons Grillés</strong>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">☕</div>
+                    <div class="gallery-caption">
+                        <strong>Petit-Déjeuner Continental</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reviews Page -->
+    <div id="reviews" class="page">
+        <div class="container">
+            <h2 class="section-title">Avis Clients</h2>
+            <p class="section-subtitle">Ce Que Nos Clients Disent de Nous</p>
+            
+            <div class="reviews-header">
+                <div class="reviews-stats">
+                    <div class="stat">
+                        <div class="stat-number">4.7</div>
+                        <div class="stat-label">Note Moyenne</div>
+                        <div class="stars" style="font-size: 2rem; color: var(--gold);">★★★★★</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">5,054</div>
+                        <div class="stat-label">Avis Google</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">Recommandé</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-author">Mohammed A.</div>
+                        <div class="review-stars">★★★★★</div>
+                    </div>
+                    <p class="review-text">"Service impeccable, accueil chaleureux et fruits de mer d'une fraîcheur exceptionnelle. La vue sur la mer depuis la terrasse est magnifique. Je recommande vivement la paella !"</p>
+                    <div class="review-keywords">
+                        <span class="keyword">Service Impeccable</span>
+                        <span class="keyword">Vue Mer</span>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-author">Fatima Z.</div>
+                        <div class="review-stars">★★★★★</div>
+                    </div>
+                    <p class="review-text">"Excellente expérience ! Le personnel est professionnel et très attentionné. Les plats sont délicieux et bien présentés. L'ambiance est parfaite pour un dîner en famille."</p>
+                    <div class="review-keywords">
+                        <span class="keyword">Personnel Professionnel</span>
+                        <span class="keyword">Excellente Expérience</span>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-author">Karim B.</div>
+                        <div class="review-stars">★★★★★</div>
+                    </div>
+                    <p class="review-text">"Un restaurant incontournable à Mehdia ! Les fruits de mer sont toujours frais, le service est rapide et l'équipe est souriante. Le tiramisu est à tomber par terre !"</p>
+                    <div class="review-keywords">
+                        <span class="keyword">Accueil Chaleureux</span>
+                        <span class="keyword">Fruits de Mer Frais</span>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-author">Sarah L.</div>
+                        <div class="review-stars">★★★★★</div>
+                    </div>
+                    <p class="review-text">"Cadre magnifique avec vue sur l'océan. Les plats sont savoureux et copieux. Le personnel est aux petits soins. C'est devenu notre restaurant préféré à Kénitra !"</p>
+                    <div class="review-keywords">
+                        <span class="keyword">Cadre Magnifique</span>
+                        <span class="keyword">Service Impeccable</span>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-author">Youssef M.</div>
+                        <div class="review-stars">★★★★★</div>
+                    </div>
+                    <p class="review-text">"Qualité irréprochable ! Les calamars grillés et la tortilla fruits de mer sont exceptionnels. L'ambiance est relaxante et le service est de premier ordre."</p>
+                    <div class="review-keywords">
+                        <span class="keyword">Qualité Irréprochable</span>
+                        <span class="keyword">Ambiance Relaxante</span>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-author">Amina R.</div>
+                        <div class="review-stars">★★★★★</div>
+                    </div>
+                    <p class="review-text">"Un endroit parfait pour les amateurs de fruits de mer. Le personnel est professionnel et attentif. La vue sur la corniche au coucher du soleil est inoubliable !"</p>
+                    <div class="review-keywords">
+                        <span class="keyword">Personnel Attentif</span>
+                        <span class="keyword">Expérience Inoubliable</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Events Page -->
+    <div id="events" class="page">
+        <div class="container">
+            <h2 class="section-title">🎉 Événements & Occasions Spéciales</h2>
+            <p class="section-subtitle">Célébrez vos moments importants avec nous</p>
+            
+            <div class="events-grid">
+                <div class="event-card">
+                    <div class="event-date">Tous les Vendredis</div>
+                    <div class="event-content">
+                        <h3>🎊 Soirée Fruits de Mer</h3>
+                        <p>Menu spécial avec réductions exclusives. Ambiance festive et animée. Réservation recommandée.</p>
+                        <a href="tel:+212666510708" class="btn btn-primary" style="display: inline-block;">Réserver</a>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-date">Samedi Soir</div>
+                    <div class="event-content">
+                        <h3>🌅 Coucher de Soleil Dîner</h3>
+                        <p>Menu gastronomique au coucher du soleil. Terrasse vue mer. L'expérience du côté. Ambiance magique!</p>
+                        <a href="tel:+212666510708" class="btn btn-primary" style="display: inline-block;">Réserver</a>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-date">Sur Demande</div>
+                    <div class="event-content">
+                        <h3>💒 Événements Privés</h3>
+                        <p>Mariages, anniversaires, réunions. Packages personnalisés. Service traiteur disponible.</p>
+                        <a href="tel:+212666510708" class="btn btn-primary" style="display: inline-block;">Nous Contacter</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <div class="container">
+            <h2 class="section-title">📞 Contact & Réservation</h2>
+            <p class="section-subtitle">Réservez Votre Table ou Commandez en Ligne</p>
+            
+            <!-- Reservation Form -->
+            <div style="max-width: 800px; margin: 3rem auto;">
+                <h3 style="text-align: center; color: var(--ocean-blue); margin-bottom: 2rem; font-size: 1.8rem;">📅 Formulaire de Réservation</h3>
+                <form class="reservation-form" onsubmit="handleReservation(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nom Complet *</label>
+                            <input type="text" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" placeholder="votre@email.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Téléphone *</label>
+                            <input type="tel" placeholder="+212 6 XX XX XX XX" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Nombre de Personnes *</label>
+                            <select required>
+                                <option value="">Sélectionner...</option>
+                                <option value="1">1 personne</option>
+                                <option value="2">2 personnes</option>
+                                <option value="3">3 personnes</option>
+                                <option value="4">4 personnes</option>
+                                <option value="5">5 personnes</option>
+                                <option value="6">6 personnes</option>
+                                <option value="7">7+ personnes</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date *</label>
+                            <input type="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Heure *</label>
+                            <input type="time" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Demandes Spéciales</label>
+                        <textarea placeholder="Allergies, préférences, occasion spéciale..." rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1.2rem; font-size: 1.1rem;">✓ Confirmer ma Réservation</button>
+                </form>
+            </div>
+
+            <hr style="margin: 4rem 0; border: none; border-top: 2px solid #e0e0e0;">
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div class="info-details">
+                            <h3>Adresse</h3>
+                            <p>1er, Résidence La Perle de Mehdia<br>
+                            Entrée Corniche, Route de Mehdia<br>
+                            Kénitra 14110, Maroc</p>
+                            <p><strong>Plus Code:</strong> 783C+RV Kénitra</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">📞</div>
+                        <div class="info-details">
+                            <h3>Téléphone</h3>
+                            <p><a href="tel:+212666510708">+212 6 66 51 07 08</a></p>
+                            <p style="margin-top: 0.5rem;">Appelez pour réserver ou commander</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">🕐</div>
+                        <div class="info-details">
+                            <h3>Horaires d'Ouverture</h3>
+                            <p><strong>Tous les jours</strong><br>
+                            Ouvert jusqu'à 02:00</p>
+                            <p style="margin-top: 0.5rem; color: var(--ocean-blue); font-weight: 600;">✓ Petit-déjeuner, Déjeuner, Dîner</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">🚗</div>
+                        <div class="info-details">
+                            <h3>Services Disponibles</h3>
+                            <p>✔ Dîner sur place<br>
+                            ✔ Service au volant<br>
+                            ✔ Livraison sans contact</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem; text-align: center;">
+                        <a href="tel:+212666510708" class="btn btn-primary" style="margin-right: 1rem; margin-bottom: 1rem;">📞 Appeler Maintenant</a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=783C%2BRV+K%C3%A9nitra" target="_blank" class="btn btn-secondary">🗺️ Itinéraire</a>
+                    </div>
+                </div>
+
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <div class="map-placeholder-icon">📍</div>
+                        <h3>Le Continental Mehdia</h3>
+                        <p>Corniche de Mehdia, Kénitra</p>
+                        <a href="https://www.google.com/maps/search/?api=1&query=783C%2BRV+K%C3%A9nitra" target="_blank" class="btn btn-primary" style="margin-top: 1.5rem;">Ouvrir dans Google Maps</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="newsletter-content">
+            <h2>📬 Inscrivez-vous à Notre Newsletter</h2>
+            <p>Recevez nos spéciales, nouveaux plats et invitations à des événements exclusifs directement dans votre boîte mail!</p>
+            <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+                <input type="email" placeholder="Votre email" required>
+                <button type="submit">S'inscrire ✨</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/212666510708" class="whatsapp-float" target="_blank" title="Contactez-nous sur WhatsApp">
+        💬
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Le Continental Mehdia</h3>
+                <p>Restaurant fruits de mer élégant sur la Corniche de Mehdia, offrant une cuisine méditerranéenne raffinée avec vue sur l'océan.</p>
+                <p style="margin-top: 1rem;">⭐ 4.7/5 - 5,054 avis Google</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Navigation</h3>
+                <p><a href="#" onclick="showPage('home')">Accueil</a></p>
+                <p><a href="#" onclick="showPage('about')">À Propos</a></p>
+                <p><a href="#" onclick="showPage('menu')">Menu</a></p>
+                <p><a href="#" onclick="showPage('gallery')">Galerie</a></p>
+                <p><a href="#" onclick="showPage('events')">🎉 Événements</a></p>
+                <p><a href="#" onclick="showPage('reviews')">Avis</a></p>
+                <p><a href="#" onclick="showPage('contact')">Contact</a></p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>📞 <a href="tel:+212666510708">+212 6 66 51 07 08</a></p>
+                <p>📍 Corniche de Mehdia, Kénitra 14110</p>
+                <p>🕐 Ouvert tous les jours jusqu'à 02:00</p>
+                <p style="margin-top: 1rem;">
+                    <a href="https://wa.me/212666510708" target="_blank">💬 WhatsApp</a>
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Services</h3>
+                <p>✔ Dîner sur place</p>
+                <p>✔ Service au volant</p>
+                <p>✔ Livraison sans contact</p>
+                <p>✔ Réservations acceptées</p>
+                <p>✔ Terrasse vue mer</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Le Continental Mehdia - Tous droits réservés</p>
+            <p style="margin-top: 0.5rem;">Restaurant Fruits de Mer | Cuisine Méditerranéenne | Kénitra, Maroc</p>
+        </div>
+    </footer>
+
+    <script>
+        // Page Navigation
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageName).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Close mobile menu if open
+            document.getElementById('navLinks').classList.remove('active');
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.style.color = '';
+            });
+            event.target.style.color = 'var(--ocean-blue)';
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const navLinks = document.getElementById('navLinks');
+            const mobileToggle = document.querySelector('.mobile-toggle');
+            
+            if (!navLinks.contains(event.target) && !mobileToggle.contains(event.target)) {
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && !this.getAttribute('onclick')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Reservation Form Handler
+        function handleReservation(event) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+            
+            // Get form values
+            const name = form.querySelector('input[type="text"]').value;
+            const phone = form.querySelector('input[type="tel"]').value;
+            
+            // Create WhatsApp message
+            const message = `Bonjour, je voudrais faire une réservation. Nom: ${name}, Téléphone: ${phone}`;
+            const whatsappUrl = `https://wa.me/212666510708?text=${encodeURIComponent(message)}`;
+            
+            // Show success message
+            alert('✓ Merci! Votre réservation sera confirmée par WhatsApp.');
+            
+            // Redirect to WhatsApp or call
+            window.open(whatsappUrl, '_blank');
+            
+            // Reset form
+            form.reset();
+        }
+
+        // Newsletter Form Handler
+        function handleNewsletter(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            alert(`✓ Merci ${email}! Vous êtes maintenant inscrit à notre newsletter. Vous recevrez bientôt nos meilleures offres!`);
+            event.target.reset();
+        }
+
+        // Add scroll animation effect
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideInUp 0.6s ease forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and content
+        document.querySelectorAll('.special-card, .event-card, .review-card, .menu-category').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
