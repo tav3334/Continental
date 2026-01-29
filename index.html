@@ -159,13 +159,27 @@
             50% { transform: translateY(-20px); }
         }
 
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(201, 169, 97, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(201, 169, 97, 0.6); }
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.9); }
+            50% { opacity: 1; }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes rotateIcon {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(10deg); }
+        }
+
         /* Hero Section */
         .hero {
-            height: 90vh;
-            background: linear-gradient(135deg, rgba(26, 95, 122, 0.8), rgba(87, 160, 184, 0.6)),
-                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%231a5f7a" width="1200" height="800"/><path fill="%2357a0b8" opacity="0.3" d="M0 400 Q300 350 600 400 T1200 400 V800 H0 Z"/></svg>');
-            background-size: cover;
-            background-position: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #1a5f7a 0%, #0d3b4f 50%, #1a5f7a 100%);
+            background-attachment: fixed;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -178,89 +192,137 @@
         .hero::before {
             content: '';
             position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><pattern id="wave" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"><path fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1" d="M0 30 Q15 10 30 30 T60 30"/></pattern></defs><rect width="1200" height="800" fill="url(%23wave)"/></svg>');
+            opacity: 0.5;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
             bottom: 0;
             left: 0;
             right: 0;
-            height: 150px;
-            background: linear-gradient(to top, var(--warm-white), transparent);
-        }
-
-        .hero-content {
-            max-width: 900px;
-            padding: 2rem;
+            height: 200px;
+            background: linear-gradient(to top, rgba(254, 254, 254, 0.95), transparent);
             z-index: 1;
         }
 
+        .hero-content {
+            max-width: 1000px;
+            padding: 2rem;
+            z-index: 2;
+            animation: slideInUp 1s ease-out;
+        }
+
         .hero h1 {
-            font-size: 4rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            text-shadow: 2px 4px 10px rgba(0,0,0,0.3);
-            letter-spacing: 2px;
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            letter-spacing: 1px;
+            animation: slideInLeft 1s ease-out 0.2s both;
+        }
+
+        .hero h1 span {
+            display: inline-block;
+            color: var(--gold);
+            animation: bounceIn 1s ease-out 0.4s both;
         }
 
         .hero-tagline {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
             font-weight: 300;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
+            animation: slideInRight 1s ease-out 0.3s both;
+            opacity: 0.95;
         }
 
         .rating {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 1rem;
-            margin: 1.5rem 0;
-            font-size: 1.2rem;
+            gap: 1.5rem;
+            margin: 2rem 0;
+            font-size: 1.3rem;
+            animation: slideInUp 1s ease-out 0.4s both;
         }
 
         .stars {
             color: var(--gold);
-            font-size: 1.5rem;
+            font-size: 1.8rem;
+            animation: rotateIcon 3s ease-in-out infinite;
         }
 
         .hero-ctas {
             display: flex;
             gap: 1.5rem;
             justify-content: center;
-            margin-top: 2rem;
+            margin-top: 2.5rem;
             flex-wrap: wrap;
+            animation: slideInUp 1s ease-out 0.5s both;
         }
 
         .btn {
-            padding: 1rem 2.5rem;
+            padding: 1.2rem 3rem;
             border: none;
             border-radius: 50px;
             font-size: 1.1rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
             text-decoration: none;
             display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.2);
+            transition: left 0.3s;
+            z-index: 0;
+        }
+
+        .btn:hover::before {
+            left: 100%;
         }
 
         .btn-primary {
-            background: var(--gold);
+            background: linear-gradient(135deg, var(--gold), #d4b372);
             color: white;
+            box-shadow: 0 10px 30px rgba(201, 169, 97, 0.3);
         }
 
         .btn-primary:hover {
-            background: #b39451;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(201, 169, 97, 0.3);
+            background: linear-gradient(135deg, #d4b372, var(--gold));
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(201, 169, 97, 0.5);
         }
 
         .btn-secondary {
-            background: white;
-            color: var(--ocean-blue);
+            background: transparent;
+            color: white;
             border: 2px solid white;
+            box-shadow: 0 5px 20px rgba(255,255,255,0.1);
         }
 
         .btn-secondary:hover {
-            background: transparent;
-            color: white;
-            transform: translateY(-3px);
+            background: rgba(255,255,255,0.1);
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(201, 169, 97, 0.3);
         }
 
         /* Specials Section */
@@ -508,17 +570,30 @@
             text-align: center;
             font-size: 3rem;
             color: var(--navy);
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
             position: relative;
             display: inline-block;
             left: 50%;
             transform: translateX(-50%);
+            letter-spacing: 0.5px;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 2px;
         }
 
         .section-title::after {
             content: '';
             position: absolute;
-            bottom: -10px;
+            bottom: -15px;
             left: 50%;
             transform: translateX(-50%);
             width: 80px;
@@ -531,7 +606,40 @@
             text-align: center;
             font-size: 1.2rem;
             color: var(--text-light);
-            margin-bottom: 3rem;
+            margin-top: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Page Sections */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Section Wrapper */
+        .section-wrapper {
+            padding: 4rem 0;
+            border-bottom: 1px solid rgba(201, 169, 97, 0.1);
+        }
+
+        .section-wrapper:last-child {
+            border-bottom: none;
+        }
+
+        /* Section Divider */
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 3rem 0;
+            opacity: 0.5;
         }
 
         /* About Section */
@@ -1040,23 +1148,39 @@
             position: fixed;
             bottom: 30px;
             right: 30px;
-            width: 60px;
-            height: 60px;
-            background: #25D366;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #25D366, #20BA5A);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2rem;
+            font-size: 2.2rem;
             color: white;
             text-decoration: none;
-            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
             z-index: 999;
-            transition: transform 0.3s;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            animation: float 3s ease-in-out infinite;
+            position: relative;
         }
 
         .whatsapp-float:hover {
-            transform: scale(1.1);
+            transform: scale(1.15);
+            box-shadow: 0 12px 40px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-float::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+            z-index: -1;
         }
 
         /* Footer */
@@ -1188,19 +1312,19 @@
     <div id="home" class="page active">
         <section class="hero">
             <div class="hero-content">
-                <h1>Le Continental Mehdia</h1>
-                <p class="hero-tagline">Fruits de Mer & Cuisine Méditerranéenne</p>
-                <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">Sur la Corniche de Mehdia, Kénitra</p>
+                <h1>Le Continental <span>Mehdia</span></h1>
+                <p class="hero-tagline">✨ Fruits de Mer & Cuisine Méditerranéenne ✨</p>
+                <p style="font-size: 1.3rem; margin-bottom: 1.5rem; opacity: 0.95; animation: slideInUp 1s ease-out 0.35s both;">Sur la Corniche de Mehdia, Kénitra</p>
                 <div class="rating">
                     <span class="stars">★★★★★</span>
-                    <span>4.7/5</span>
-                    <span style="opacity: 0.9;">• 5,054 avis</span>
+                    <span style="font-weight: 600;">4.7/5</span>
+                    <span style="opacity: 0.9;">5,054 avis vérifiés</span>
                 </div>
                 <p style="font-size: 1.1rem; opacity: 0.95;">Fraîcheur, Excellence & Vue Mer</p>
                 <div class="hero-ctas">
-                    <a href="#" class="btn btn-primary" onclick="showPage('menu')">Voir le Menu</a>
-                    <a href="tel:+212666510708" class="btn btn-secondary">📞 Réserver</a>
-                    <a href="#" class="btn btn-secondary" onclick="showPage('contact')">Commander</a>
+                    <a href="#" class="btn btn-primary" onclick="showPage('menu')">🍽️ Voir le Menu</a>
+                    <a href="tel:+212666510708" class="btn btn-secondary">📞 Réserver Maintenant</a>
+                    <a href="#" class="btn btn-secondary" onclick="showPage('contact')">💬 Commander</a>
                 </div>
             </div>
         </section>
@@ -1242,9 +1366,11 @@
 
     <!-- About Page -->
     <div id="about" class="page">
-        <div class="container">
-            <h2 class="section-title">À Propos</h2>
-            <p class="section-subtitle">L'Excellence des Fruits de Mer sur la Corniche de Mehdia</p>
+        <div class="container section-wrapper">
+            <div class="section-header">
+                <h2 class="section-title">À Propos de Nous</h2>
+                <p class="section-subtitle">L'Excellence des Fruits de Mer sur la Corniche de Mehdia</p>
+            </div>
             
             <div class="about-content">
                 <div class="about-text">
@@ -1287,9 +1413,11 @@
 
     <!-- Menu Page -->
     <div id="menu" class="page">
-        <div class="container">
-            <h2 class="section-title">🍽️ Notre Menu Gastronomique</h2>
-            <p class="section-subtitle">Une Sélection Raffinée de Fruits de Mer et Spécialités Méditerranéennes</p>
+        <div class="container section-wrapper">
+            <div class="section-header">
+                <h2 class="section-title">🍽️ Notre Menu Gastronomique</h2>
+                <p class="section-subtitle">Une Sélection Raffinée de Fruits de Mer et Spécialités Méditerranéennes</p>
+            </div>
             
             <!-- Chef's Recommendations -->
             <div class="chefs-special">
@@ -1500,9 +1628,11 @@
 
     <!-- Gallery Page -->
     <div id="gallery" class="page">
-        <div class="container">
-            <h2 class="section-title">Galerie</h2>
-            <p class="section-subtitle">Découvrez Notre Ambiance, Nos Plats & Notre Vue Mer</p>
+        <div class="container section-wrapper">
+            <div class="section-header">
+                <h2 class="section-title">🎨 Notre Galerie</h2>
+                <p class="section-subtitle">Découvrez Notre Ambiance, Nos Plats & Notre Vue Mer</p>
+            </div>
             
             <div class="gallery-grid">
                 <div class="gallery-item">
@@ -1565,9 +1695,11 @@
 
     <!-- Reviews Page -->
     <div id="reviews" class="page">
-        <div class="container">
-            <h2 class="section-title">Avis Clients</h2>
-            <p class="section-subtitle">Ce Que Nos Clients Disent de Nous</p>
+        <div class="container section-wrapper">
+            <div class="section-header">
+                <h2 class="section-title">⭐ Avis Clients</h2>
+                <p class="section-subtitle">Ce Que Nos Clients Disent de Nous</p>
+            </div>
             
             <div class="reviews-header">
                 <div class="reviews-stats">
@@ -1665,9 +1797,11 @@
 
     <!-- Events Page -->
     <div id="events" class="page">
-        <div class="container">
-            <h2 class="section-title">🎉 Événements & Occasions Spéciales</h2>
-            <p class="section-subtitle">Célébrez vos moments importants avec nous</p>
+        <div class="container section-wrapper">
+            <div class="section-header">
+                <h2 class="section-title">🎉 Événements Spéciaux</h2>
+                <p class="section-subtitle">Célébrez vos moments importants avec nous</p>
+            </div>
             
             <div class="events-grid">
                 <div class="event-card">
@@ -1700,9 +1834,11 @@
 
     <!-- Contact Page -->
     <div id="contact" class="page">
-        <div class="container">
-            <h2 class="section-title">📞 Contact & Réservation</h2>
-            <p class="section-subtitle">Réservez Votre Table ou Commandez en Ligne</p>
+        <div class="container section-wrapper">
+            <div class="section-header">
+                <h2 class="section-title">📞 Contact & Réservation</h2>
+                <p class="section-subtitle">Réservez Votre Table ou Commandez en Ligne</p>
+            </div>
             
             <!-- Reservation Form -->
             <div style="max-width: 800px; margin: 3rem auto;">
@@ -1820,7 +1956,7 @@
     <!-- Newsletter Section -->
     <section class="newsletter-section">
         <div class="newsletter-content">
-            <h2>📬 Inscrivez-vous à Notre Newsletter</h2>
+            <h2 style="margin-bottom: 1rem; font-size: 2rem;">📬 Inscrivez-vous à Notre Newsletter</h2>
             <p>Recevez nos spéciales, nouveaux plats et invitations à des événements exclusifs directement dans votre boîte mail!</p>
             <form class="newsletter-form" onsubmit="handleNewsletter(event)">
                 <input type="email" placeholder="Votre email" required>
